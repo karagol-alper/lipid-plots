@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "lipid-plots"
+version = "0.1.0"
+description = "MD analysis tools for lipid membrane geometry: packing defects, depth-disorder, tilt-torsion."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+authors = [{ name = "Alper Karagol", email = "alper.karagol@gmail.com" }]
+keywords = ["molecular dynamics", "lipid", "membrane", "MDAnalysis", "biophysics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "MDAnalysis>=2.0",
+    "numpy>=1.21",
+    "matplotlib>=3.4",
+    "scipy>=1.7",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "black", "flake8"]
+
+[project.scripts]
+lipid-packing  = "lipid_plots.cli:packing_cli"
+lipid-disorder = "lipid_plots.cli:disorder_cli"
+lipid-torsion  = "lipid_plots.cli:torsion_cli"
+lipid-plots    = "lipid_plots.cli:main"
+
+[project.urls]
+Homepage   = "https://github.com/karagol-alper/lipid-plots"
+Repository = "https://github.com/karagol-alper/lipid-plots"
+Issues     = "https://github.com/karagol-alper/lipid-plots/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lipid_plots*"]
